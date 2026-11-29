@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Araku Valley Coffee | Order on WhatsApp</title>
+<meta name="description" content="Coffee from the Araku Valley hills. Scroll through the plantation, pick your coffee, order on WhatsApp.">
+<style>
+:root{--bg:#0f0d0a;--ink:#f1ebe0;--mute:#b8ad9a;--acc:#d9a441;--line:rgba(241,235,224,.18)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--bg)}
+body{font-family:Georgia,'Times New Roman',serif;color:var(--ink);background:var(--bg);-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.sans{font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif}
+header{background:rgba(15,13,10,.86);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);position:fixed;top:0;left:0;right:0;z-index:20;display:flex;justify-content:space-between;align-items:center;padding:14px 5vw;font-family:system-ui,sans-serif;font-size:13px;letter-spacing:.14em;text-transform:uppercase;mix-blend-mode:normal}
+header .logo{font-family:Georgia,serif;font-size:18px;letter-spacing:.04em;text-transform:none}
+header a.cta{border:1px solid var(--ink);padding:10px 16px;text-decoration:none;transition:.2s;background:rgba(15,13,10,.35);backdrop-filter:blur(6px)}
+header a.cta:hover{background:var(--ink);color:var(--bg)}
+#stage{position:fixed;inset:0;z-index:0}
+#stage canvas{display:block;width:100%;height:100%}#stage::after{content:'';position:absolute;inset:0;pointer-events:none;background:linear-gradient(to top,rgba(10,9,7,.9) 0%,rgba(10,9,7,.7) 28%,rgba(10,9,7,.22) 52%,rgba(10,9,7,0) 100%)}
+#scroll{position:relative;height:700vh;z-index:1}
+.caption{position:fixed;left:5vw;bottom:12vh;max-width:min(640px,88vw);z-index:10;pointer-events:none;opacity:0;transform:translateY(24px)}
+.caption .k{font-family:system-ui,sans-serif;font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--acc);margin-bottom:14px}
+.caption h2{text-shadow:0 2px 24px rgba(0,0,0,.9);font-weight:400;font-size:clamp(34px,6vw,76px);line-height:1.02;letter-spacing:-.01em;text-shadow:0 2px 30px rgba(0,0,0,.6)}
+.caption p{margin-top:16px;font-family:system-ui,sans-serif;font-size:clamp(15px,1.5vw,18px);line-height:1.55;color:#e6dfd1;max-width:46ch;text-shadow:0 1px 14px rgba(0,0,0,.8)}
+.progress{position:fixed;right:3vw;top:50%;transform:translateY(-50%);z-index:15;display:flex;flex-direction:column;gap:12px}
+.progress i{display:block;width:2px;height:26px;background:var(--line);transition:.3s}
+.progress i.on{background:var(--acc);height:42px}
+.hint{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);z-index:12;font-family:system-ui,sans-serif;font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--mute)}
+#shop{position:relative;z-index:2;background:var(--bg);padding:14vh 5vw 8vh}
+#shop .top{display:flex;justify-content:space-between;align-items:end;gap:30px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:28px}
+#shop h2{font-weight:400;font-size:clamp(34px,5vw,64px);line-height:1.05}
+#shop .top p{font-family:system-ui,sans-serif;color:var(--mute);max-width:40ch;line-height:1.55}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:28px;margin-top:44px}
+.card{display:flex;flex-direction:column}
+.card .ph{aspect-ratio:4/5;overflow:hidden;background:#1a1612}
+.card img{width:100%;height:100%;object-fit:cover;display:block;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.card:hover img{transform:scale(1.06)}
+.card h3{font-weight:400;font-size:26px;margin:18px 0 6px}
+.card p{font-family:system-ui,sans-serif;color:var(--mute);font-size:15px;line-height:1.5;flex:1}
+.card .row{display:flex;justify-content:space-between;align-items:center;margin-top:16px;font-family:system-ui,sans-serif;font-size:13px;color:var(--mute)}
+.btn{display:inline-block;font-family:system-ui,sans-serif;font-size:13px;letter-spacing:.14em;text-transform:uppercase;text-decoration:none;background:var(--acc);color:#1a1205;padding:13px 20px;font-weight:600;transition:.2s}
+.btn:hover{background:var(--ink)}
+.how{margin-top:90px;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:30px;border-top:1px solid var(--line);padding-top:34px;font-family:system-ui,sans-serif}
+.how b{display:block;font-family:Georgia,serif;font-weight:400;font-size:20px;margin-bottom:8px}
+.how span{color:var(--mute);line-height:1.55;font-size:15px}
+footer{position:relative;z-index:2;background:#0a0907;padding:34px 5vw 50px;font-family:system-ui,sans-serif;font-size:12.5px;line-height:1.7;color:var(--mute)}
+footer a{color:var(--ink)}
+footer .demo{margin-top:14px;color:#8d8372}
+@media(max-width:700px){header a.cta{padding:8px 12px}.progress{display:none}}
+</style>
+</head>
+<body>
+<header><div class="logo">Araku Valley Coffee</div><a class="cta" href="#" data-wa="Hi, I want to order coffee from your website.">Order on WhatsApp</a></header>
+<div id="stage"></div>
+<div id="scroll"></div>
+<div class="progress" id="prog"></div>
+<div class="hint" id="hint">Scroll</div>
+
+<section class="caption" data-i="0"><div class="k">Visakhapatnam hills, Andhra Pradesh</div><h2>Coffee grown<br>in the hills.</h2><p>Araku Valley coffee grows under shade trees, on slopes close to the Eastern Ghats. Scroll to walk in.</p></section>
+<section class="caption" data-i="1"><div class="k">The road in</div><h2>Up the ghat road.</h2><p>Plantations sit along the road to Araku. Every bag starts on these slopes.</p></section>
+<section class="caption" data-i="2"><div class="k">The plantation</div><h2>Grown under tall trees.</h2><p>Shade trees keep the plants cool, so the cherries ripen slowly.</p></section>
+<section class="caption" data-i="3"><div class="k">The cherry</div><h2>Picked when ripe.</h2><p>Ripe cherries turn orange to red. They are picked by hand, branch by branch.</p></section>
+<section class="caption" data-i="4"><div class="k">The roast</div><h2>Roasted for the cup.</h2><p>Beans are roasted in small batches, then packed fresh.</p></section>
+<section class="caption" data-i="5"><div class="k">The cup</div><h2>Brewed at home.</h2><p>Pour over, filter or press. Pick your coffee below.</p></section>
+
+<main id="shop">
+  <div class="top"><h2>Pick your coffee.</h2><p>Tap order and WhatsApp opens with your message ready. Ask for the price, pack size and delivery right there.</p></div>
+  <div class="grid">
+    <article class="card"><div class="ph"><img src="img/beans.jpg" alt="Roasted coffee beans on a dark surface" loading="lazy"></div><h3>Roasted whole beans</h3><p>Small batch roast. Grind at home for the freshest cup.</p><div class="row"><span>Ask for price</span><a class="btn" href="#" data-wa="Hi, I want to order Roasted whole beans.">Order</a></div></article>
+    <article class="card"><div class="ph"><img src="img/pour.jpg" alt="Hot water poured over a drip coffee bag" loading="lazy"></div><h3>Drip coffee bags</h3><p>Hang on the cup, pour hot water, done. Good for office and travel.</p><div class="row"><span>Ask for price</span><a class="btn" href="#" data-wa="Hi, I want to order Drip coffee bags.">Order</a></div></article>
+    <article class="card"><div class="ph"><img src="img/berries.jpg" alt="Coffee cherries on a branch" loading="lazy"></div><h3>Green beans for roasters</h3><p>Plantation lots for cafes and home roasters. Ask for the current harvest.</p><div class="row"><span>Ask for price</span><a class="btn" href="#" data-wa="Hi, I want to ask about Green coffee beans for roasting.">Order</a></div></article>
+  </div>
+  <div class="how">
+    <div><b>1. Choose</b><span>Pick a coffee above.</span></div>
+    <div><b>2. Message us</b><span>WhatsApp opens with your order text filled in.</span></div>
+    <div><b>3. Pay and receive</b><span>The seller confirms price and delivery in the chat.</span></div>
+  </div>
+</main>
+<footer>
+  <div>Photos from Wikimedia Commons. Plantation photos: Pinakpani, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> (<a href="https://commons.wikimedia.org/wiki/File:Araku_Valley_coffee_plantations_in_Ananthagiri_hills_in_Andhra_Pradesh_19.jpg">1</a>, <a href="https://commons.wikimedia.org/wiki/File:Araku_Valley_coffee_plantations_in_Ananthagiri_hills_in_Andhra_Pradesh_13.jpg">2</a>, <a href="https://commons.wikimedia.org/wiki/File:Araku_Valley_coffee_plantations_in_Ananthagiri_hills_in_Andhra_Pradesh_05.jpg">3</a>). Coffee cherries: Erinamukuta, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a> (<a href="https://commons.wikimedia.org/wiki/File:Coffee_berries_on_a_branch.JPG">source</a>, cropped). Roasted beans: A S M Jobaer, CC BY-SA 4.0 (<a href="https://commons.wikimedia.org/wiki/File:Roasted_coffee_beans_on_the_surface._01.jpg">source</a>). Pour over: JoeSeyd, CC BY-SA 4.0 (<a href="https://commons.wikimedia.org/wiki/File:Single_Serving_Pour_Over_Coffee.jpg">source</a>, resized).</div>
+  <div class="demo">Demo website design by ITPrior Innovations. Seller name, products and contact are sample content.</div>
+</footer>
+
+<script src="vendor/gsap.min.js"></script>
+<script src="vendor/ScrollTrigger.min.js"></script>
+<script type="module">
+import * as THREE from './vendor/three.module.min.js';
+const WA='918341736740';
+document.querySelectorAll('[data-wa]').forEach(a=>{a.href='https://wa.me/'+WA+'?text='+encodeURIComponent(a.dataset.wa);a.target='_blank';a.rel='noopener'});
+
+const stage=document.getElementById('stage');
+const renderer=new THREE.WebGLRenderer({antialias:true});
+renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+renderer.setSize(innerWidth,innerHeight);
+renderer.outputColorSpace=THREE.SRGBColorSpace;
+stage.appendChild(renderer.domElement);
+const scene=new THREE.Scene();
+const BG=0x0f0d0a;
+scene.background=new THREE.Color(BG);
+scene.fog=new THREE.Fog(BG,8,34);
+const camera=new THREE.PerspectiveCamera(55,innerWidth/innerHeight,.1,100);
+
+const files=['araku19','araku13','araku5','berries','beans','pour'];
+const GAP=14, N=files.length;
+const loader=new THREE.TextureLoader();
+const planes=[];
+files.forEach((f,i)=>{
+  const tex=loader.load('img/'+f+'.jpg',t=>{t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=4;fit(m,t)});
+  const m=new THREE.Mesh(new THREE.PlaneGeometry(1,1),new THREE.MeshBasicMaterial({map:tex,transparent:true,fog:true}));
+  const side=(i%2?1:-1)*0.0;
+  m.position.set(side,0,-i*GAP-6);
+  m.userData.z=m.position.z;
+  scene.add(m);planes.push(m);
+});
+function fit(m,t){const a=t.image.width/t.image.height;const h=12;m.scale.set(h*a,h,1);}
+// small floating cherries-like specks (dust) for depth
+const dust=new THREE.BufferGeometry();const cnt=500,arr=new Float32Array(cnt*3);
+for(let i=0;i<cnt;i++){arr[i*3]=(Math.random()-.5)*30;arr[i*3+1]=(Math.random()-.5)*16;arr[i*3+2]=-Math.random()*(N*GAP+10)}
+dust.setAttribute('position',new THREE.BufferAttribute(arr,3));
+scene.add(new THREE.Points(dust,new THREE.PointsMaterial({size:.06,color:0xd9a441,transparent:true,opacity:.55,fog:true})));
+
+const state={p:0};
+const caps=[...document.querySelectorAll('.caption')];
+const prog=document.getElementById('prog');
+caps.forEach(()=>prog.appendChild(document.createElement('i')));
+const dots=[...prog.children];
+let mx=0,my=0;
+addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5});
+
+gsap.registerPlugin(ScrollTrigger);
+ScrollTrigger.create({trigger:'#scroll',start:'top top',end:'bottom bottom',scrub:1.2,onUpdate:s=>{state.p=s.progress}});
+gsap.to('#hint',{opacity:0,scrollTrigger:{trigger:'#scroll',start:'top top',end:'+=300',scrub:true}});
+
+function frame(){
+  const p=state.p;
+  const camZ=-p*(N-1)*GAP-0;
+  camera.position.z=camZ+4;
+  camera.position.x+=((mx*1.6)-camera.position.x)*.05;
+  camera.position.y+=((-my*1.0)-camera.position.y)*.05;
+  camera.lookAt(camera.position.x*.2,camera.position.y*.2,camera.position.z-10);
+  planes.forEach(m=>{
+    const d=camera.position.z-m.userData.z; // distance in front of camera (positive = plane ahead)
+    let o=1;
+    if(d<6)o=Math.max(0,(d-2)/4); // fade as camera passes through
+    if(d<2)o=0;
+    m.material.opacity=Math.max(0,Math.min(1,o));
+    m.visible=m.material.opacity>.01;
+  });
+  const seg=p*(N-1);
+  const fadeOut=Math.max(0,Math.min(1,(document.getElementById('shop').getBoundingClientRect().top-innerHeight*.55)/(innerHeight*.35)));
+  caps.forEach((c,i)=>{
+    const d=Math.abs(seg-i);
+    const v=Math.max(0,1-d*2.6);
+    c.style.opacity=v*fadeOut;c.style.transform='translateY('+((1-v)*24)+'px)';
+    dots[i].classList.toggle('on',Math.round(seg)===i);
+  });
+  const top=document.getElementById('shop').getBoundingClientRect().top;
+  stage.style.opacity=Math.max(0,Math.min(1,top/innerHeight));
+  renderer.render(scene,camera);
+  requestAnimationFrame(frame);
+}
+frame();
+addEventListener('resize',()=>{renderer.setSize(innerWidth,innerHeight);camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix()});
+// hide the fixed 3D layer once the shop section covers it
+const shop=document.getElementById('shop');
+const hdr=document.querySelector('.progress');
+new IntersectionObserver(es=>{es.forEach(e=>{const on=e.isIntersecting&&e.boundingClientRect.top<innerHeight*.5;caps.forEach(c=>c.style.visibility=on?'hidden':'visible');hdr.style.visibility=on?'hidden':'visible'})},{threshold:[0,.05]}).observe(shop);
+</script>
+</body>
+</html>
